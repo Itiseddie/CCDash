@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026 Credit Card Comparison</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .net-positive { color: #10b981; font-weight: 800; }
+        .net-negative { color: #ef4444; font-weight: 800; }
+        .plat-theme { border-top: 12px solid #002663; }
+        .gold-theme { border-top: 12px solid #d4af37; }
+        .csr-theme { border-top: 12px solid #117aca; }
+        
+        #global-tooltip {
+            position: fixed; display: none; width: 90%; max-width: 340px; 
+            background-color: #0f172a; color: #fff; padding: 20px; 
+            border-radius: 12px; z-index: 99999; font-size: 0.85rem; 
+            line-height: 1.6; border: 1px solid #334155; 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            pointer-events: auto;
+        }
+
+        input[type=number] { -webkit-appearance: none; margin: 0; }
+    </style>
+</head>
+<body class="bg-slate-50 p-4 md:p-12 font-sans text-slate-700">
+    <div id="global-tooltip"></div>
+
+    <div class="max-w-[1850px] mx-auto">
+        
+        <header class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-end border-b-2 border-slate-200 pb-6">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-light text-slate-900 tracking-tight uppercase leading-tight italic">2026 Card Comparison</h1>
+                <p class="text-slate-500 font-medium mt-1 text-xs tracking-wide italic">SFO Strategy | Multipliers Restored</p>
+            </div>
+            <div class="mt-4 md:mt-0 flex gap-2">
+                <span class="bg-black text-white px-4 py-1 rounded-full text-[10px] font-black uppercase">v2026.MASTER.FINAL</span>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-10 mb-12">
+            
+            <div class="bg-white rounded-3xl shadow-sm flex flex-col plat-theme border border-slate-200 overflow-hidden">
+                <div class="p-6 md:p-10 border-b border-slate-100 bg-slate-50/30">
+                    <h2 class="text-xl md:text-2xl font-semibold text-[#002663] mb-1 uppercase">AMEX Platinum</h2>
+                    <div class="flex flex-wrap gap-3 mb-4 items-center">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase italic">Fee: $895</p>
+                        <a href="https://global.americanexpress.com/card-benefits/view-all/platinum" target="_blank" class="text-[8px] font-black bg-slate-200 text-slate-600 px-2 py-0.5 rounded hover:bg-[#002663] hover:text-white">OFFICIAL LINKS ↗</a>
+                    </div>
+                    
+                    <div class="bg-slate-100 p-2 rounded-lg mb-4 text-center">
+                        <p class="text-[10px] font-black text-[#002663] tracking-widest uppercase italic">5x Air & Hotels | 1x All Else</p>
+                    </div>
+
+                    <div class="mb-6">
+                        <span class="js-tooltip text-[10px] font-black uppercase tracking-tighter text-blue-600 bg-blue-50 px-2 py-1.5 rounded cursor-pointer underline decoration-blue-200" 
+                              data-info="<strong class='text-blue-300 uppercase'>Complimentary 2026 Status:</strong><br>• Marriott Gold / Hilton Gold<br>• Hertz President’s Circle (Upgrades)<br>• Priority Pass (1 guest free)<br>• Centurion Lounge (Unlimited)<br><br><strong class='text-amber-400 uppercase italic'>High Spend Tiers ($75k+):</strong><br>• Unlocks 2 free guest passes for Centurion Lounge visits.">
+                              Tap for status/spend tiers
+                        </span>
+                    </div>
+                    <div class="bg-[#002663] p-4 rounded-xl mb-6 text-white text-center">
+                        <p class="text-[9px] font-bold uppercase opacity-60 mb-1 tracking-widest leading-none">Offer: Spend $8k</p>
+                        <p class="text-xl font-medium italic">175,000 Points</p>
+                    </div>
+                    <div class="flex justify-between items-end border-t pt-6">
+                        <div><p class="text-[9px] font-bold text-slate-400 uppercase leading-none">Value</p><p id="val-plat" class="text-3xl font-light text-slate-900 leading-none">$0</p></div>
+                        <div class="text-right"><p class="text-[9px] font-bold text-slate-400 uppercase italic leading-none">Net ROI</p><p id="net-plat" class="text-4xl tracking-tighter leading-none">$0</p></div>
+                    </div>
+                </div>
+                <div class="p-6 space-y-4 bg-white flex-grow" id="list-plat"></div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-sm flex flex-col gold-theme border border-slate-200 overflow-hidden">
+                <div class="p-6 md:p-10 border-b border-slate-100 bg-slate-50/30">
+                    <h2 class="text-xl md:text-2xl font-semibold text-[#d4af37] mb-1 uppercase">AMEX Gold</h2>
+                    <div class="flex flex-wrap gap-3 mb-4 items-center">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase italic">Fee: $325</p>
+                        <a href="https://global.americanexpress.com/card-benefits/view-all/gold" target="_blank" class="text-[8px] font-black bg-slate-200 text-slate-600 px-2 py-0.5 rounded hover:bg-[#d4af37] hover:text-white">OFFICIAL LINKS ↗</a>
+                    </div>
+
+                    <div class="bg-amber-50 p-2 rounded-lg mb-4 text-center border border-amber-100">
+                        <p class="text-[10px] font-black text-[#d4af37] tracking-widest uppercase italic">4x Dining & Grocery | 3x Air</p>
+                    </div>
+
+                    <div class="mb-6">
+                        <span class="js-tooltip text-[10px] font-black uppercase tracking-tighter text-amber-600 bg-amber-50 px-2 py-1.5 rounded cursor-pointer underline decoration-amber-200" 
+                              data-info="<strong class='text-amber-300 uppercase'>Complimentary Perks:</strong><br>• $100 Hotel Collection Credit<br>• Hertz Five Star Elite Status<br>• Preferred Seating & Presales<br><br><strong class='text-amber-400 uppercase italic'>Spend Thresholds:</strong><br>• 4x Grocery cap at $25,000/yr spend.<br>• 4x Dining cap at $50,000/yr spend.">
+                              Tap for status/spend tiers
+                        </span>
+                    </div>
+                    <div class="bg-[#d4af37] p-4 rounded-xl mb-6 text-white text-center">
+                        <p class="text-[9px] font-bold uppercase opacity-80 mb-1 tracking-widest leading-none">Offer: Spend $6k</p>
+                        <p class="text-xl font-medium italic">100,000 Points</p>
+                    </div>
+                    <div class="flex justify-between items-end border-t pt-6">
+                        <div><p class="text-[9px] font-bold text-slate-400 uppercase leading-none">Value</p><p id="val-gold" class="text-3xl font-light text-slate-900 leading-none">$0</p></div>
+                        <div class="text-right"><p class="text-[9px] font-bold text-slate-400 uppercase italic leading-none">Net ROI</p><p id="net-gold" class="text-4xl tracking-tighter leading-none">$0</p></div>
+                    </div>
+                </div>
+                <div class="p-6 space-y-4 bg-white flex-grow" id="list-gold"></div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-sm flex flex-col csr-theme border border-slate-200 overflow-hidden">
+                <div class="p-6 md:p-10 border-b border-slate-100 bg-slate-50/30">
+                    <h2 class="text-xl md:text-2xl font-semibold text-[#117aca] mb-1 uppercase italic">Chase Reserve</h2>
+                    <div class="flex flex-wrap gap-3 mb-4 items-center">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase italic">Fee: $795</p>
+                        <a href="https://account.chase.com/sapphire/reserve/benefits" target="_blank" class="text-[8px] font-black bg-slate-200 text-slate-600 px-2 py-0.5 rounded hover:bg-[#117aca] hover:text-white">OFFICIAL LINKS ↗</a>
+                    </div>
+
+                    <div class="bg-indigo-50 p-2 rounded-lg mb-4 text-center border border-indigo-100">
+                        <p class="text-[10px] font-black text-[#117aca] tracking-widest uppercase italic">4x Direct Air/Hotel | 3x Dining</p>
+                    </div>
+
+                    <div class="mb-6">
+                        <span class="js-tooltip text-[10px] font-black uppercase tracking-tighter text-indigo-600 bg-indigo-50 px-2 py-1.5 rounded cursor-pointer underline decoration-indigo-200" 
+                              data-info="<strong class='text-blue-400 uppercase'>Complimentary Status:</strong><br>• IHG Platinum Elite Status<br>• National Emerald Executive Choice<br>• Priority Pass (2 guests free)<br>• Sapphire Lounge (Unlimited)<br><br><strong class='text-amber-400 uppercase italic'>High Spend Tiers ($75k+):</strong><br>• IHG Diamond Elite Status<br>• Southwest A-List Priority<br>• $500 Southwest Credit (Chase Travel).">
+                              Tap for status/spend tiers
+                        </span>
+                    </div>
+                    <div class="bg-[#117aca] p-4 rounded-xl mb-6 text-white text-center shadow-md">
+                        <p class="text-[9px] font-bold uppercase opacity-80 mb-1 tracking-widest leading-none">Offer: Spend $6k</p>
+                        <p class="text-xl font-medium italic">125,000 Points</p>
+                    </div>
+                    <div class="flex justify-between items-end border-t pt-6">
+                        <div><p class="text-[9px] font-bold text-slate-400 uppercase leading-none">Value</p><p id="val-csr" class="text-3xl font-light text-slate-900 leading-none">$0</p></div>
+                        <div class="text-right"><p class="text-[9px] font-bold text-slate-400 uppercase italic leading-none">Net ROI</p><p id="net-csr" class="text-4xl tracking-tighter leading-none">$0</p></div>
+                    </div>
+                </div>
+                <div class="p-6 space-y-4 bg-white flex-grow" id="list-csr"></div>
+            </div>
+        </div>
+
+        <div class="bg-slate-900 text-white p-8 rounded-[3rem] shadow-xl mb-12 border-b-[8px] border-amber-500">
+            <h3 class="text-lg font-medium uppercase mb-8 tracking-widest italic text-center leading-tight">📊 2026 Point Yield (Annual Dollar Worth)</h3>
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-8 text-center">
+                <div><label class="block text-[8px] font-bold uppercase text-slate-500 mb-1">Dining</label><input type="number" id="dining-input" value="1000" onchange="calcRewards()" class="w-full bg-slate-800 rounded-lg p-3 text-white border border-slate-700 text-center text-sm outline-none"></div>
+                <div><label class="block text-[8px] font-bold uppercase text-slate-500 mb-1">Grocery</label><input type="number" id="grocery-input" value="800" onchange="calcRewards()" class="w-full bg-slate-800 rounded-lg p-3 text-white border border-slate-700 text-center text-sm outline-none"></div>
+                <div><label class="block text-[8px] font-bold uppercase text-slate-500 mb-1">Direct Air</label><input type="number" id="travel-input" value="500" onchange="calcRewards()" class="w-full bg-slate-800 rounded-lg p-3 text-white border border-slate-700 text-center text-sm outline-none"></div>
+                <div><label class="block text-[8px] font-bold uppercase text-slate-500 mb-1">General</label><input type="number" id="base-input" value="500" onchange="calcRewards()" class="w-full bg-slate-800 rounded-lg p-3 text-white border border-slate-700 text-center text-sm outline-none"></div>
+                <div class="col-span-2 lg:col-span-1"><label class="block text-[8px] font-bold uppercase text-slate-500 mb-1 italic js-tooltip underline decoration-dotted" data-info="<strong>CPP:</strong> Points Guy 2026 Valuations.<br>• AMEX MR: 2.0¢<br>• CHASE UR: 2.05¢">CPP (TPG 2.0¢)</label>
+                    <input type="number" id="cpp-input" value="2.0" step="0.1" onchange="calcRewards()" class="w-full bg-slate-800 rounded-lg p-3 text-white border border-slate-700 text-center text-sm outline-none">
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 border-t border-slate-800 text-center">
+                <div class="bg-slate-800 p-4 rounded-xl border-l-4 border-slate-500 leading-tight"><p class="text-[9px] font-bold text-slate-400 uppercase mb-1 italic">Platinum</p><p id="plat-yield" class="text-3xl font-light">$0</p></div>
+                <div class="bg-slate-800 p-4 rounded-xl border-l-4 border-amber-500 leading-tight"><p class="text-[9px] font-bold text-amber-500 uppercase mb-1 italic">Gold</p><p id="gold-yield" class="text-3xl font-light text-amber-400">$0</p></div>
+                <div class="bg-slate-800 p-4 rounded-xl border-l-4 border-indigo-500 leading-tight"><p class="text-[9px] font-bold text-indigo-400 uppercase mb-1 italic">Reserve</p><p id="csr-yield" class="text-3xl font-light text-indigo-400">$0</p></div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-200">
+                <h4 class="text-xs font-bold uppercase mb-6 border-b pb-2 text-[#002663] italic">AMEX Transfer Partners</h4>
+                <div class="grid grid-cols-2 gap-y-3 text-[11px] font-medium text-slate-600">
+                    <div class="text-blue-600 font-bold">• Aeroplan (United/SFO)</div><div class="text-indigo-800 font-bold">• ANA (Japan ROI)</div>
+                    <div>• Avios (Alaska)</div><div>• Flying Blue</div><div>• Delta SkyMiles</div><div>• Singapore KrisFlyer</div>
+                </div>
+            </div>
+            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-200">
+                <h4 class="text-xs font-bold uppercase mb-6 border-b pb-2 text-[#117aca] italic">Chase Transfer Partners</h4>
+                <div class="grid grid-cols-2 gap-y-3 text-[11px] font-medium text-slate-600">
+                    <div class="text-blue-700 font-bold">• United (1:1 Direct)</div><div class="text-green-600 font-bold">• Hyatt (Elite ROI)</div>
+                    <div>• Southwest Rewards</div><div>• Aeroplan</div><div>• British Airways</div><div>• Marriott Bonvoy</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cards = {
+            "AMEX Platinum": { fee: 895, list: "list-plat", valId: "val-plat", netId: "net-plat" },
+            "AMEX Gold": { fee: 325, list: "list-gold", valId: "val-gold", netId: "net-gold" },
+            "Chase Sapphire Reserve": { fee: 795, list: "list-csr", valId: "val-csr", netId: "net-csr" }
+        };
+
+        const benefits = [
+            { card: "AMEX Platinum", name: "Resy Dining", face: 400, val: 0, info: "$100/quarter in statement credits for U.S. Resy restaurants." },
+            { card: "AMEX Platinum", name: "Digital Ent.", face: 300, val: 0, info: "$25/mo for YT Premium, Disney+, NYT, WSJ, Hulu. Enroll in app." },
+            { card: "AMEX Platinum", name: "lululemon", face: 300, val: 0, info: "$75 credit each quarter for eligible US purchases." },
+            { card: "AMEX Platinum", name: "Walmart+", face: 155, val: 0, info: "Monthly $12.95 credit fully covers membership fees." },
+            { card: "AMEX Platinum", name: "CLEAR Plus", face: 209, val: 0, info: "Annual credit. Essential for SFO T3 security speed." },
+            { card: "AMEX Platinum", name: "Airline Fee", face: 200, val: 0, info: "Incidentals only. Works for United TravelBank funding." },
+            { card: "AMEX Platinum", name: "Uber Cash", face: 200, val: 0, info: "$15/mo ($35 Dec). Link card to Uber wallet." },
+            { card: "AMEX Platinum", name: "Hotel Portal", face: 600, val: 0, info: "Two $300 semi-annual credits for prepaid FHR/HC portal stays." },
+
+            { card: "AMEX Gold", name: "Resy Credit", face: 100, val: 0, info: "$50 semi-annually at U.S. Resy restaurants." },
+            { card: "AMEX Gold", name: "Dining Credit", face: 120, val: 0, info: "$10/mo for Grubhub, Five Guys, Goldbelly. Enroll required." },
+            { card: "AMEX Gold", name: "Uber Cash", face: 120, val: 0, info: "$10 monthly Uber Cash for US Eats/Rides." },
+            { card: "AMEX Gold", name: "Dunkin' Credit", face: 84, val: 0, info: "$7 monthly Dunkin' statement credit." },
+
+            { card: "Chase Sapphire Reserve", name: "Exclusive Tables", face: 300, val: 0, info: "NEW: $150 credit every 6 months for Reservations at Sapphire Exclusive Tables." },
+            { card: "Chase Sapphire Reserve", name: "Annual Travel Credit", face: 300, val: 0, info: "Flexible $300 reimbursement for any travel merchant. Direct Booking OK." },
+            { card: "Chase Sapphire Reserve", name: "StubHub Credit", face: 300, val: 0, info: "$150 every six months for ticket purchases." },
+            { card: "Chase Sapphire Reserve", name: "Apple Sub.", face: 288, val: 0, info: "Full coverage for Apple TV+ and Music. Verified 2026 Promo." },
+            { card: "Chase Sapphire Reserve", name: "DoorDash Promos", face: 300, val: 0, info: "$5 restaurant + two $10 grocery credits monthly via app." },
+            { card: "Chase Sapphire Reserve", name: "Lyft Credit", face: 120, val: 0, info: "Monthly $10 in-app credit through Sept 2027." },
+            { card: "Chase Sapphire Reserve", name: "Peloton Credit", face: 120, val: 0, info: "$10 monthly membership credit through Dec 2027." },
+            { card: "Chase Sapphire Reserve", name: "Priority Pass Lounge", face: 300, val: 0, info: "Unlimited lounge access for you + 2 guests. Includes Sapphire Lounge network." }
+        ];
+
+        benefits.forEach(b => b.active = true);
+
+        // MOBILE-FIRST TOOLTIP LOGIC
+        const tt = document.getElementById('global-tooltip');
+        document.addEventListener('mousedown', e => {
+            if (e.target.classList.contains('js-tooltip')) {
+                tt.innerHTML = e.target.getAttribute('data-info') + '<br><p class="text-[9px] mt-4 opacity-50 uppercase tracking-widest text-center">Tap anywhere to close</p>';
+                tt.style.display = 'block';
+                tt.style.left = '50%';
+                tt.style.top = '50%';
+                tt.style.transform = 'translate(-50%, -50%)';
+                e.stopPropagation();
+            } else { tt.style.display = 'none'; }
+        });
+
+        function render() {
+            Object.keys(cards).forEach(cName => {
+                const card = cards[cName];
+                const list = document.getElementById(card.list);
+                list.innerHTML = '';
+                let totalVal = 0;
+                benefits.filter(b => b.card === cName).forEach((b, i) => {
+                    const idx = benefits.indexOf(b);
+                    if (b.active) totalVal += parseFloat(b.val);
+                    const item = document.createElement('div');
+                    item.className = "flex items-center justify-between py-5 border-b border-slate-50 last:border-0 hover:bg-slate-50 px-2 group transition-all";
+                    item.innerHTML = `<div class="flex items-center gap-4"><input type="checkbox" ${b.active ? 'checked' : ''} onchange="toggle(${idx})" class="w-5 h-5 rounded border-slate-300 accent-slate-900"><span class="js-tooltip font-medium text-slate-700 text-[14px] tracking-tight italic group-hover:text-indigo-600 underline decoration-slate-100 cursor-pointer" data-info="${b.info}">${b.name}</span></div><div class="flex items-center gap-10 md:gap-14"><span class="text-xl font-light text-slate-300 w-16 text-right tracking-tighter italic">$${b.face}</span><input type="number" value="${b.val}" onchange="update(${idx}, this.value)" class="w-16 border-b-2 border-slate-100 text-right font-bold text-xl outline-none focus:border-indigo-400 bg-transparent text-slate-900 transition-colors"></div>`;
+                    list.appendChild(item);
+                });
+                const net = totalVal - card.fee;
+                document.getElementById(card.valId).innerText = '$' + totalVal.toLocaleString();
+                const netEl = document.getElementById(card.netId);
+                netEl.innerText = '$' + net.toLocaleString();
+                netEl.className = 'text-5xl font-light tracking-tighter ' + (net >= 0 ? 'net-positive' : 'net-negative');
+            });
+        }
+
+        function calcRewards() {
+            const d = parseFloat(document.getElementById('dining-input').value || 0);
+            const g = parseFloat(document.getElementById('grocery-input').value || 0);
+            const t = parseFloat(document.getElementById('travel-input').value || 0);
+            const b = parseFloat(document.getElementById('base-input').value || 0);
+            const cpp = parseFloat(document.getElementById('cpp-input').value || 2.0) / 100;
+            const plat = ((t * 5 * 12) + (d * 1 * 12) + (g * 1 * 12) + (b * 1 * 12)) * cpp;
+            const gold = ((d * 4 * 12) + (g * 4 * 12) + (t * 3 * 12) + (b * 1 * 12)) * cpp;
+            const csr = ((d * 3 * 12) + (t * 4 * 12) + (g * 1 * 12) + (b * 1 * 12)) * cpp;
+            document.getElementById('plat-yield').innerText = '$' + plat.toLocaleString(undefined, {maximumFractionDigits: 0});
+            document.getElementById('gold-yield').innerText = '$' + gold.toLocaleString(undefined, {maximumFractionDigits: 0});
+            document.getElementById('csr-yield').innerText = '$' + csr.toLocaleString(undefined, {maximumFractionDigits: 0});
+        }
+
+        function toggle(i) { benefits[i].active = !benefits[i].active; render(); }
+        function update(i, v) { benefits[i].val = v || 0; render(); }
+        render(); calcRewards();
+    </script>
+</body>
+</html>
